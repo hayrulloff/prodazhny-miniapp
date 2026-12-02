@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <title>PRODAZHNY / STORE</title>
+  <meta name="theme-color" content="#0f0f10" />
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- ===== Каталог ===== -->
+    <section id="view-catalog" class="view active">
+      <header class="top">
+        <div class="brandbar">
+          <div class="logo">PRODAZHNY<span>/</span>STORE</div>
+          <div class="top-actions">
+            <button class="pill" id="currencyBtn" aria-label="Валюта">BYN</button>
+            <button class="icon-btn" id="favNavBtn" aria-label="Избранное">
+              <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.2C1.1 8.4 3.2 5 6.6 5c2 0 3.4 1.1 4.4 2.5C12 6.1 13.4 5 15.4 5c3.4 0 5.5 3.4 4.1 6.8C19.5 16.4 12 21 12 21z"/></svg>
+              <i class="badge" id="favCount" hidden></i>
+            </button>
+            <button class="icon-btn" id="cartNavBtn" aria-label="Корзина">
+              <svg viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+              <i class="badge" id="cartCount" hidden></i>
+            </button>
+          </div>
+        </div>
+        <div class="search">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input id="searchInput" type="search" placeholder="Поиск: Stone Island, худи, knit…" autocomplete="off" />
+        </div>
+        <nav class="chips" id="categoryChips"></nav>
+        <div class="toolbar">
+          <button class="tool" id="filterBtn">
+            <svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+            Фильтры <i class="dot" id="filterDot" hidden></i>
+          </button>
+          <label class="tool select">
+            <svg viewBox="0 0 24 24"><path d="M7 4v16M7 20l-3-3M7 20l3-3M17 20V4M17 4l-3 3M17 4l3 3"/></svg>
+            <select id="sortSelect">
+              <option value="new">Сначала новые</option>
+              <option value="cheap">Сначала дешевле</option>
+              <option value="expensive">Сначала дороже</option>
+              <option value="brand">По бренду</option>
+            </select>
+          </label>
+        </div>
+        <div class="size-strip" id="sizeStrip"></div>
+      </header>
+
+      <div class="result-line"><span id="resultCount"></span><button class="link" id="resetBtn" hidden>Сбросить</button></div>
+      <main class="grid" id="grid"></main>
+      <div class="empty" id="emptyState" hidden>
+        <div class="empty-emoji">🧥</div>
+        <p>Ничего не нашлось</p>
+        <button class="btn ghost" id="emptyReset">Сбросить фильтры</button>
+      </div>
+      <footer class="foot">
+        Канал <a href="https://t.me/prodazhnystore" data-tg>@prodazhnystore</a> · Отзывы <a href="https://t.me/otzvprodazhny" data-tg>@otzvprodazhny</a>
+      </footer>
+    </section>
+
+    <!-- ===== Карточка товара ===== -->
+    <section id="view-product" class="view"></section>
+
+    <!-- ===== Корзина / Избранное ===== -->
+    <section id="view-cart" class="view"></section>
+    <section id="view-fav" class="view"></section>
+  </div>
+
+  <!-- ===== Фильтры (шторка) ===== -->
+  <div class="sheet-backdrop" id="sheetBackdrop"></div>
+  <div class="sheet" id="filterSheet" role="dialog" aria-label="Фильтры">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head"><h3>Фильтры</h3><button class="link" id="sheetReset">Сбросить</button></div>
+    <div class="sheet-body">
+      <h4>Бренд</h4>
+      <div class="opts" id="brandOpts"></div>
+      <h4>Размер</h4>
+      <div class="opts" id="sizeOpts"></div>
+      <h4>Цена, <span id="priceCur">BYN</span></h4>
+      <div class="price-row">
+        <input type="number" inputmode="numeric" id="priceMin" placeholder="от" />
+        <span>—</span>
+        <input type="number" inputmode="numeric" id="priceMax" placeholder="до" />
+      </div>
+      <label class="switch-row">
+        <span>Показывать проданное</span>
+        <input type="checkbox" id="soldToggle" />
+        <i class="switch"></i>
+      </label>
+    </div>
+    <div class="sheet-foot"><button class="btn primary wide" id="sheetApply">Показать</button></div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
