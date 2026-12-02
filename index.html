@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
   <div id="app">
@@ -19,7 +19,7 @@
         <div class="brandbar">
           <div class="logo" id="logo"></div>
           <div class="top-actions">
-            <button class="pill" id="currencyBtn" aria-label="Валюта">BYN</button>
+            <button class="pill" id="currencyBtn" aria-label="Валюта" hidden>RUB</button>
             <button class="icon-btn" id="favNavBtn" aria-label="Избранное">
               <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.2C1.1 8.4 3.2 5 6.6 5c2 0 3.4 1.1 4.4 2.5C12 6.1 13.4 5 15.4 5c3.4 0 5.5 3.4 4.1 6.8C19.5 16.4 12 21 12 21z"/></svg>
               <i class="badge" id="favCount" hidden></i>
@@ -82,7 +82,7 @@
       <div class="opts" id="brandOpts"></div>
       <h4>Размер</h4>
       <div class="opts" id="sizeOpts"></div>
-      <h4>Цена, <span id="priceCur">BYN</span></h4>
+      <h4>Цена, <span id="priceCur">RUB</span></h4>
       <div class="price-row">
         <input type="number" inputmode="numeric" id="priceMin" placeholder="от" />
         <span>—</span>
@@ -99,8 +99,8 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="config.js?v=3"></script>
-  <script src="data.js?v=3"></script>
-  <script src="app.js?v=3"></script>
+  <script src="config.js?v=4"></script>
+  <script src="data.js?v=4"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>

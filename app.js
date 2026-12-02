@@ -5,7 +5,7 @@
   const CFG = window.STORE_CONFIG || {};
   const MANAGER = (CFG.manager || '').replace(/^@/, '');
   const CATEGORIES = CFG.categories || [{ id: 'all', name: 'Все' }];
-  const CURRENCIES = CFG.currencies || [{ code: 'BYN', label: 'BYN', suffix: ' BYN' }];
+  const CURRENCIES = CFG.currencies || [{ code: 'RUB', label: 'RUB', suffix: ' RUB' }];
   const NEW_HOURS = CFG.newHours || 24;
   const img = (name, size = 'thumb') => `img/${size}/${name}`;
   const SIZE_ORDER = ['XS', 'S', 'M', 'L', 'XL', 'XXL', 'XXXL'];

@@ -9,7 +9,6 @@ window.PRODUCTS = [
   "sizes": [],
   "sizeLabel": null,
   "price": {
-   "BYN": null,
    "RUB": null
   },
   "condition": "минимальные следы носки",
@@ -35,7 +34,6 @@ window.PRODUCTS = [
   ],
   "sizeLabel": "L",
   "price": {
-   "BYN": 200,
    "RUB": 5500
   },
   "condition": "минимальные следы носки",
@@ -74,7 +72,6 @@ window.PRODUCTS = [
   ],
   "sizeLabel": "S",
   "price": {
-   "BYN": 200,
    "RUB": 5500
   },
   "condition": "минимальные следы носки",
@@ -114,7 +111,6 @@ window.PRODUCTS = [
   ],
   "sizeLabel": "S/M",
   "price": {
-   "BYN": 400,
    "RUB": 11000
   },
   "condition": "минимальные следы носки",
@@ -151,7 +147,6 @@ window.PRODUCTS = [
   "sizes": [],
   "sizeLabel": null,
   "price": {
-   "BYN": null,
    "RUB": null
   },
   "condition": "минимальные следы носки",
@@ -176,7 +171,6 @@ window.PRODUCTS = [
   ],
   "sizeLabel": "M",
   "price": {
-   "BYN": 140,
    "RUB": 4000
   },
   "condition": "минимальные следы носки",
@@ -213,7 +207,6 @@ window.PRODUCTS = [
   "sizes": [],
   "sizeLabel": null,
   "price": {
-   "BYN": null,
    "RUB": null
   },
   "condition": "минимальные следы носки",
@@ -239,7 +232,6 @@ window.PRODUCTS = [
   ],
   "sizeLabel": "XXL",
   "price": {
-   "BYN": 400,
    "RUB": 11300
   },
   "condition": "минимальные следы носки",
@@ -279,7 +271,6 @@ window.PRODUCTS = [
   ],
   "sizeLabel": "M/L",
   "price": {
-   "BYN": 500,
    "RUB": 15000
   },
   "condition": "минимальные следы носки",
@@ -318,7 +309,6 @@ window.PRODUCTS = [
   ],
   "sizeLabel": "M",
   "price": {
-   "BYN": 600,
    "RUB": 17000
   },
   "condition": "минимальные следы носки",
@@ -357,7 +347,6 @@ window.PRODUCTS = [
   ],
   "sizeLabel": "50 (L)",
   "price": {
-   "BYN": 1500,
    "RUB": 42890
   },
   "condition": "минимальные следы носки",
@@ -397,7 +386,6 @@ window.PRODUCTS = [
   ],
   "sizeLabel": "M/L",
   "price": {
-   "BYN": 300,
    "RUB": 8500
   },
   "condition": "минимальные следы носки",
@@ -437,7 +425,6 @@ window.PRODUCTS = [
   ],
   "sizeLabel": "M/L",
   "price": {
-   "BYN": 400,
    "RUB": 11500
   },
   "condition": "минимальные следы носки",
@@ -476,7 +463,6 @@ window.PRODUCTS = [
   ],
   "sizeLabel": "L",
   "price": {
-   "BYN": 500,
    "RUB": 15000
   },
   "condition": "минимальные следы носки",
@@ -515,7 +501,6 @@ window.PRODUCTS = [
   ],
   "sizeLabel": "XL",
   "price": {
-   "BYN": 400,
    "RUB": 11500
   },
   "condition": "минимальные следы носки",
@@ -552,7 +537,6 @@ window.PRODUCTS = [
   "sizes": [],
   "sizeLabel": null,
   "price": {
-   "BYN": null,
    "RUB": null
   },
   "condition": "минимальные следы носки",
@@ -578,7 +562,6 @@ window.PRODUCTS = [
   ],
   "sizeLabel": "XL",
   "price": {
-   "BYN": 350,
    "RUB": 10000
   },
   "condition": "минимальные следы носки",
@@ -617,7 +600,6 @@ window.PRODUCTS = [
   ],
   "sizeLabel": "L",
   "price": {
-   "BYN": 450,
    "RUB": 13000
   },
   "condition": "минимальные следы носки",
@@ -656,7 +638,6 @@ window.PRODUCTS = [
   ],
   "sizeLabel": "L",
   "price": {
-   "BYN": 450,
    "RUB": 13000
   },
   "condition": "минимальные следы носки",
@@ -695,7 +676,6 @@ window.PRODUCTS = [
   ],
   "sizeLabel": "M",
   "price": {
-   "BYN": 450,
    "RUB": 13000
   },
   "condition": "минимальные следы носки",
@@ -734,7 +714,6 @@ window.PRODUCTS = [
   ],
   "sizeLabel": "L",
   "price": {
-   "BYN": 350,
    "RUB": 10000
   },
   "condition": "минимальные следы носки",
@@ -773,7 +752,6 @@ window.PRODUCTS = [
   ],
   "sizeLabel": "XL",
   "price": {
-   "BYN": 140,
    "RUB": 4000
   },
   "condition": "минимальные следы носки",
@@ -812,7 +790,6 @@ window.PRODUCTS = [
   ],
   "sizeLabel": "L",
   "price": {
-   "BYN": 630,
    "RUB": 18000
   },
   "condition": "минимальные следы носки",
@@ -838,7 +815,6 @@ window.PRODUCTS = [
   ],
   "sizeLabel": "M/L",
   "price": {
-   "BYN": 630,
    "RUB": 18000
   },
   "condition": "минимальные следы носки",

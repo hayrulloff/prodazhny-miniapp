@@ -19,9 +19,9 @@ window.STORE_CONFIG = {
   ],
 
   // Валюты: первая — по умолчанию. Ключи должны совпадать с price в data.js.
+  // Если валюта одна, переключатель скрыт.
   currencies: [
-    { code: 'BYN', label: 'BYN', suffix: ' BYN' },
-    { code: 'RUB', label: '₽ RUB', suffix: ' ₽' },
+    { code: 'RUB', label: 'RUB', suffix: ' RUB' },
   ],
 
   // Сколько часов товар считается новым (бейдж NEW)
