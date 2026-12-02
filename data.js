@@ -1,48 +1,43 @@
-// Товары из t.me/prodazhnystore (снимок от 02.12.2026)
+// Демо-каталог. Формат описан в README.md
+// ageHours — сколько часов назад товар добавлен (для бейджа NEW и сортировки)
 window.PRODUCTS = [
  {
-  "id": 10756,
+  "id": 1,
   "title": "Napapijri Jacket",
   "brand": "Napapijri",
   "category": "outer",
-  "sold": true,
-  "date": "2026-11-26T11:44:31+00:00",
-  "images": [
-   "img/10756_0.jpg",
-   "img/10756_1.jpg",
-   "img/10756_2.jpg",
-   "img/10756_3.jpg",
-   "img/10756_4.jpg",
-   "img/10756_5.jpg"
-  ],
-  "url": "https://t.me/prodazhnystore/10756",
-  "sizeLabel": null,
   "sizes": [],
+  "sizeLabel": null,
+  "price": {
+   "BYN": null,
+   "RUB": null
+  },
   "condition": "минимальные следы носки",
-  "measurements": []
+  "measurements": [],
+  "images": [
+   "p01_0.jpg",
+   "p01_1.jpg",
+   "p01_2.jpg",
+   "p01_3.jpg",
+   "p01_4.jpg",
+   "p01_5.jpg"
+  ],
+  "sold": true,
+  "ageHours": 127.9
  },
  {
-  "id": 10762,
+  "id": 2,
   "title": "Napapijri Jacket",
   "brand": "Napapijri",
   "category": "outer",
-  "sold": false,
-  "date": "2026-11-26T11:52:48+00:00",
-  "images": [
-   "img/10762_0.jpg",
-   "img/10762_1.jpg",
-   "img/10762_2.jpg",
-   "img/10762_3.jpg",
-   "img/10762_4.jpg",
-   "img/10762_5.jpg"
-  ],
-  "url": "https://t.me/prodazhnystore/10762",
-  "sizeLabel": "L",
   "sizes": [
    "L"
   ],
-  "byn": 200,
-  "rub": 5500,
+  "sizeLabel": "L",
+  "price": {
+   "BYN": 200,
+   "RUB": 5500
+  },
   "condition": "минимальные следы носки",
   "measurements": [
    [
@@ -57,30 +52,31 @@ window.PRODUCTS = [
     "Длина рукава от шва",
     "69 см"
    ]
-  ]
+  ],
+  "images": [
+   "p02_0.jpg",
+   "p02_1.jpg",
+   "p02_2.jpg",
+   "p02_3.jpg",
+   "p02_4.jpg",
+   "p02_5.jpg"
+  ],
+  "sold": false,
+  "ageHours": 127.8
  },
  {
-  "id": 10768,
+  "id": 3,
   "title": "Napapijri Jacket",
   "brand": "Napapijri",
   "category": "outer",
-  "sold": false,
-  "date": "2026-11-26T12:06:56+00:00",
-  "images": [
-   "img/10768_0.jpg",
-   "img/10768_1.jpg",
-   "img/10768_2.jpg",
-   "img/10768_3.jpg",
-   "img/10768_4.jpg",
-   "img/10768_5.jpg"
-  ],
-  "url": "https://t.me/prodazhnystore/10768",
-  "sizeLabel": "S",
   "sizes": [
    "S"
   ],
-  "byn": 200,
-  "rub": 5500,
+  "sizeLabel": "S",
+  "price": {
+   "BYN": 200,
+   "RUB": 5500
+  },
   "condition": "минимальные следы носки",
   "measurements": [
    [
@@ -95,31 +91,32 @@ window.PRODUCTS = [
     "Длина рукава от шва",
     "60 см"
    ]
-  ]
+  ],
+  "images": [
+   "p03_0.jpg",
+   "p03_1.jpg",
+   "p03_2.jpg",
+   "p03_3.jpg",
+   "p03_4.jpg",
+   "p03_5.jpg"
+  ],
+  "sold": false,
+  "ageHours": 127.5
  },
  {
-  "id": 10792,
+  "id": 4,
   "title": "Weekend Offender Jacket",
   "brand": "Weekend Offender",
   "category": "outer",
-  "sold": false,
-  "date": "2026-11-26T13:22:32+00:00",
-  "images": [
-   "img/10792_0.jpg",
-   "img/10792_1.jpg",
-   "img/10792_2.jpg",
-   "img/10792_3.jpg",
-   "img/10792_4.jpg",
-   "img/10792_5.jpg"
-  ],
-  "url": "https://t.me/prodazhnystore/10792",
-  "sizeLabel": "S/M",
   "sizes": [
    "S",
    "M"
   ],
-  "byn": 400,
-  "rub": 11000,
+  "sizeLabel": "S/M",
+  "price": {
+   "BYN": 400,
+   "RUB": 11000
+  },
   "condition": "минимальные следы носки",
   "measurements": [
    [
@@ -134,50 +131,54 @@ window.PRODUCTS = [
     "Длина рукава от шва",
     "65 см"
    ]
-  ]
+  ],
+  "images": [
+   "p04_0.jpg",
+   "p04_1.jpg",
+   "p04_2.jpg",
+   "p04_3.jpg",
+   "p04_4.jpg",
+   "p04_5.jpg"
+  ],
+  "sold": false,
+  "ageHours": 126.3
  },
  {
-  "id": 10804,
+  "id": 5,
   "title": "Stone Island Polo",
   "brand": "Stone Island",
   "category": "tee",
-  "sold": true,
-  "date": "2026-11-27T09:17:55+00:00",
-  "images": [
-   "img/10804_1.jpg",
-   "img/10804_2.jpg",
-   "img/10804_3.jpg",
-   "img/10804_4.jpg",
-   "img/10804_5.jpg"
-  ],
-  "url": "https://t.me/prodazhnystore/10804",
-  "sizeLabel": null,
   "sizes": [],
+  "sizeLabel": null,
+  "price": {
+   "BYN": null,
+   "RUB": null
+  },
   "condition": "минимальные следы носки",
-  "measurements": []
+  "measurements": [],
+  "images": [
+   "p05_0.jpg",
+   "p05_1.jpg",
+   "p05_2.jpg",
+   "p05_3.jpg",
+   "p05_4.jpg"
+  ],
+  "sold": true,
+  "ageHours": 106.4
  },
  {
-  "id": 10822,
+  "id": 6,
   "title": "Stone Island T-Shirt",
   "brand": "Stone Island",
   "category": "tee",
-  "sold": false,
-  "date": "2026-11-27T09:56:25+00:00",
-  "images": [
-   "img/10822_0.jpg",
-   "img/10822_1.jpg",
-   "img/10822_2.jpg",
-   "img/10822_3.jpg",
-   "img/10822_4.jpg",
-   "img/10822_5.jpg"
-  ],
-  "url": "https://t.me/prodazhnystore/10822",
-  "sizeLabel": "M",
   "sizes": [
    "M"
   ],
-  "byn": 140,
-  "rub": 4000,
+  "sizeLabel": "M",
+  "price": {
+   "BYN": 140,
+   "RUB": 4000
+  },
   "condition": "минимальные следы носки",
   "measurements": [
    [
@@ -192,51 +193,55 @@ window.PRODUCTS = [
     "Длина рукава от шва",
     "22 см"
    ]
-  ]
- },
- {
-  "id": 10834,
-  "title": "C.P. Company Zip Hoodie",
-  "brand": "C.P. Company",
-  "category": "hoodie",
-  "sold": true,
-  "date": "2026-11-28T12:21:24+00:00",
-  "images": [
-   "img/10834_0.jpg",
-   "img/10834_1.jpg",
-   "img/10834_2.jpg",
-   "img/10834_3.jpg",
-   "img/10834_4.jpg",
-   "img/10834_5.jpg"
   ],
-  "url": "https://t.me/prodazhnystore/10834",
-  "sizeLabel": null,
-  "sizes": [],
-  "condition": "минимальные следы носки",
-  "measurements": []
- },
- {
-  "id": 10846,
-  "title": "C.P. Company Zip Hoodie",
-  "brand": "C.P. Company",
-  "category": "hoodie",
+  "images": [
+   "p06_0.jpg",
+   "p06_1.jpg",
+   "p06_2.jpg",
+   "p06_3.jpg",
+   "p06_4.jpg",
+   "p06_5.jpg"
+  ],
   "sold": false,
-  "date": "2026-11-28T13:37:46+00:00",
+  "ageHours": 105.7
+ },
+ {
+  "id": 7,
+  "title": "C.P. Company Zip Hoodie",
+  "brand": "C.P. Company",
+  "category": "hoodie",
+  "sizes": [],
+  "sizeLabel": null,
+  "price": {
+   "BYN": null,
+   "RUB": null
+  },
+  "condition": "минимальные следы носки",
+  "measurements": [],
   "images": [
-   "img/10846_0.jpg",
-   "img/10846_1.jpg",
-   "img/10846_2.jpg",
-   "img/10846_3.jpg",
-   "img/10846_4.jpg",
-   "img/10846_5.jpg"
+   "p07_0.jpg",
+   "p07_1.jpg",
+   "p07_2.jpg",
+   "p07_3.jpg",
+   "p07_4.jpg",
+   "p07_5.jpg"
   ],
-  "url": "https://t.me/prodazhnystore/10846",
-  "sizeLabel": "XXL",
+  "sold": true,
+  "ageHours": 79.3
+ },
+ {
+  "id": 8,
+  "title": "C.P. Company Zip Hoodie",
+  "brand": "C.P. Company",
+  "category": "hoodie",
   "sizes": [
    "XXL"
   ],
-  "byn": 400,
-  "rub": 11300,
+  "sizeLabel": "XXL",
+  "price": {
+   "BYN": 400,
+   "RUB": 11300
+  },
   "condition": "минимальные следы носки",
   "measurements": [
    [
@@ -251,31 +256,32 @@ window.PRODUCTS = [
     "Длина рукава от шеи",
     "83 см"
    ]
-  ]
+  ],
+  "images": [
+   "p08_0.jpg",
+   "p08_1.jpg",
+   "p08_2.jpg",
+   "p08_3.jpg",
+   "p08_4.jpg",
+   "p08_5.jpg"
+  ],
+  "sold": false,
+  "ageHours": 78.0
  },
  {
-  "id": 10858,
+  "id": 9,
   "title": "C.P. Company Nylon Zip Hoodie",
   "brand": "C.P. Company",
   "category": "hoodie",
-  "sold": false,
-  "date": "2026-11-28T14:43:41+00:00",
-  "images": [
-   "img/10858_0.jpg",
-   "img/10858_1.jpg",
-   "img/10858_2.jpg",
-   "img/10858_3.jpg",
-   "img/10858_4.jpg",
-   "img/10858_5.jpg"
-  ],
-  "url": "https://t.me/prodazhnystore/10858",
-  "sizeLabel": "M/L",
   "sizes": [
    "M",
    "L"
   ],
-  "byn": 500,
-  "rub": 15000,
+  "sizeLabel": "M/L",
+  "price": {
+   "BYN": 500,
+   "RUB": 15000
+  },
   "condition": "минимальные следы носки",
   "measurements": [
    [
@@ -290,30 +296,31 @@ window.PRODUCTS = [
     "Длина рукава от шва",
     "66 см"
    ]
-  ]
+  ],
+  "images": [
+   "p09_0.jpg",
+   "p09_1.jpg",
+   "p09_2.jpg",
+   "p09_3.jpg",
+   "p09_4.jpg",
+   "p09_5.jpg"
+  ],
+  "sold": false,
+  "ageHours": 76.9
  },
  {
-  "id": 10864,
+  "id": 10,
   "title": "C.P. Company Nylon Zip Hoodie",
   "brand": "C.P. Company",
   "category": "hoodie",
-  "sold": false,
-  "date": "2026-11-28T14:59:26+00:00",
-  "images": [
-   "img/10864_0.jpg",
-   "img/10864_1.jpg",
-   "img/10864_2.jpg",
-   "img/10864_3.jpg",
-   "img/10864_4.jpg",
-   "img/10864_5.jpg"
-  ],
-  "url": "https://t.me/prodazhnystore/10864",
-  "sizeLabel": "M",
   "sizes": [
    "M"
   ],
-  "byn": 600,
-  "rub": 17000,
+  "sizeLabel": "M",
+  "price": {
+   "BYN": 600,
+   "RUB": 17000
+  },
   "condition": "минимальные следы носки",
   "measurements": [
    [
@@ -328,30 +335,31 @@ window.PRODUCTS = [
     "Длина рукава от шва",
     "64 см"
    ]
-  ]
+  ],
+  "images": [
+   "p10_0.jpg",
+   "p10_1.jpg",
+   "p10_2.jpg",
+   "p10_3.jpg",
+   "p10_4.jpg",
+   "p10_5.jpg"
+  ],
+  "sold": false,
+  "ageHours": 76.7
  },
  {
-  "id": 10870,
+  "id": 11,
   "title": "C.P. Company Nycra Re-Colour Down Jacket",
   "brand": "C.P. Company",
   "category": "outer",
-  "sold": false,
-  "date": "2026-11-29T20:12:54+00:00",
-  "images": [
-   "img/10870_0.jpg",
-   "img/10870_1.jpg",
-   "img/10870_2.jpg",
-   "img/10870_3.jpg",
-   "img/10870_4.jpg",
-   "img/10870_5.jpg"
-  ],
-  "url": "https://t.me/prodazhnystore/10870",
-  "sizeLabel": "50 (L)",
   "sizes": [
    "L"
   ],
-  "byn": 1500,
-  "rub": 42890,
+  "sizeLabel": "50 (L)",
+  "price": {
+   "BYN": 1500,
+   "RUB": 42890
+  },
   "condition": "минимальные следы носки",
   "measurements": [
    [
@@ -366,31 +374,32 @@ window.PRODUCTS = [
     "Длина рукава от шеи",
     "83 см"
    ]
-  ]
+  ],
+  "images": [
+   "p11_0.jpg",
+   "p11_1.jpg",
+   "p11_2.jpg",
+   "p11_3.jpg",
+   "p11_4.jpg",
+   "p11_5.jpg"
+  ],
+  "sold": false,
+  "ageHours": 47.4
  },
  {
-  "id": 10876,
+  "id": 12,
   "title": "Stone Island Archive Long Sleeve",
   "brand": "Stone Island",
   "category": "longsleeve",
-  "sold": false,
-  "date": "2026-11-30T13:10:38+00:00",
-  "images": [
-   "img/10876_0.jpg",
-   "img/10876_1.jpg",
-   "img/10876_2.jpg",
-   "img/10876_3.jpg",
-   "img/10876_4.jpg",
-   "img/10876_5.jpg"
-  ],
-  "url": "https://t.me/prodazhnystore/10876",
-  "sizeLabel": "M/L",
   "sizes": [
    "M",
    "L"
   ],
-  "byn": 300,
-  "rub": 8500,
+  "sizeLabel": "M/L",
+  "price": {
+   "BYN": 300,
+   "RUB": 8500
+  },
   "condition": "минимальные следы носки",
   "measurements": [
    [
@@ -405,31 +414,32 @@ window.PRODUCTS = [
     "Длина рукава от шва",
     "67 см"
    ]
-  ]
+  ],
+  "images": [
+   "p12_0.jpg",
+   "p12_1.jpg",
+   "p12_2.jpg",
+   "p12_3.jpg",
+   "p12_4.jpg",
+   "p12_5.jpg"
+  ],
+  "sold": false,
+  "ageHours": 30.5
  },
  {
-  "id": 10882,
+  "id": 13,
   "title": "Stone Island Sweatshirt",
   "brand": "Stone Island",
   "category": "sweat",
-  "sold": false,
-  "date": "2026-11-30T13:30:17+00:00",
-  "images": [
-   "img/10882_0.jpg",
-   "img/10882_1.jpg",
-   "img/10882_2.jpg",
-   "img/10882_3.jpg",
-   "img/10882_4.jpg",
-   "img/10882_5.jpg"
-  ],
-  "url": "https://t.me/prodazhnystore/10882",
-  "sizeLabel": "M/L",
   "sizes": [
    "M",
    "L"
   ],
-  "byn": 400,
-  "rub": 11500,
+  "sizeLabel": "M/L",
+  "price": {
+   "BYN": 400,
+   "RUB": 11500
+  },
   "condition": "минимальные следы носки",
   "measurements": [
    [
@@ -444,30 +454,31 @@ window.PRODUCTS = [
     "Длина рукава от шва",
     "68 см"
    ]
-  ]
+  ],
+  "images": [
+   "p13_0.jpg",
+   "p13_1.jpg",
+   "p13_2.jpg",
+   "p13_3.jpg",
+   "p13_4.jpg",
+   "p13_5.jpg"
+  ],
+  "sold": false,
+  "ageHours": 30.1
  },
  {
-  "id": 10894,
+  "id": 14,
   "title": "Stone Island Off Dye",
   "brand": "Stone Island",
   "category": "sweat",
-  "sold": false,
-  "date": "2026-11-30T13:52:26+00:00",
-  "images": [
-   "img/10894_0.jpg",
-   "img/10894_1.jpg",
-   "img/10894_2.jpg",
-   "img/10894_3.jpg",
-   "img/10894_4.jpg",
-   "img/10894_5.jpg"
-  ],
-  "url": "https://t.me/prodazhnystore/10894",
-  "sizeLabel": "L",
   "sizes": [
    "L"
   ],
-  "byn": 500,
-  "rub": 15000,
+  "sizeLabel": "L",
+  "price": {
+   "BYN": 500,
+   "RUB": 15000
+  },
   "condition": "минимальные следы носки",
   "measurements": [
    [
@@ -482,30 +493,31 @@ window.PRODUCTS = [
     "Длина рукава от шва",
     "70 см"
    ]
-  ]
+  ],
+  "images": [
+   "p14_0.jpg",
+   "p14_1.jpg",
+   "p14_2.jpg",
+   "p14_3.jpg",
+   "p14_4.jpg",
+   "p14_5.jpg"
+  ],
+  "sold": false,
+  "ageHours": 29.8
  },
  {
-  "id": 10905,
+  "id": 15,
   "title": "Stone Island Corrosion Long Sleeve",
   "brand": "Stone Island",
   "category": "longsleeve",
-  "sold": false,
-  "date": "2026-11-30T14:05:38+00:00",
-  "images": [
-   "img/10905_0.jpg",
-   "img/10905_1.jpg",
-   "img/10905_2.jpg",
-   "img/10905_3.jpg",
-   "img/10905_4.jpg",
-   "img/10905_5.jpg"
-  ],
-  "url": "https://t.me/prodazhnystore/10905",
-  "sizeLabel": "XL",
   "sizes": [
    "XL"
   ],
-  "byn": 400,
-  "rub": 11500,
+  "sizeLabel": "XL",
+  "price": {
+   "BYN": 400,
+   "RUB": 11500
+  },
   "condition": "минимальные следы носки",
   "measurements": [
    [
@@ -520,51 +532,55 @@ window.PRODUCTS = [
     "Длина рукава от шва",
     "67 см"
    ]
-  ]
+  ],
+  "images": [
+   "p15_0.jpg",
+   "p15_1.jpg",
+   "p15_2.jpg",
+   "p15_3.jpg",
+   "p15_4.jpg",
+   "p15_5.jpg"
+  ],
+  "sold": false,
+  "ageHours": 29.6
  },
  {
-  "id": 10911,
+  "id": 16,
   "title": "Stone Island Ghost Piece Sweatshirt",
   "brand": "Stone Island",
   "category": "sweat",
-  "sold": true,
-  "date": "2026-11-30T14:24:30+00:00",
-  "images": [
-   "img/10911_0.jpg",
-   "img/10911_1.jpg",
-   "img/10911_2.jpg",
-   "img/10911_3.jpg",
-   "img/10911_4.jpg",
-   "img/10911_5.jpg"
-  ],
-  "url": "https://t.me/prodazhnystore/10911",
-  "sizeLabel": null,
   "sizes": [],
+  "sizeLabel": null,
+  "price": {
+   "BYN": null,
+   "RUB": null
+  },
   "condition": "минимальные следы носки",
-  "measurements": []
+  "measurements": [],
+  "images": [
+   "p16_0.jpg",
+   "p16_1.jpg",
+   "p16_2.jpg",
+   "p16_3.jpg",
+   "p16_4.jpg",
+   "p16_5.jpg"
+  ],
+  "sold": true,
+  "ageHours": 29.2
  },
  {
-  "id": 10917,
+  "id": 17,
   "title": "Stone Island Over-shirt",
   "brand": "Stone Island",
   "category": "outer",
-  "sold": false,
-  "date": "2026-12-01T16:28:13+00:00",
-  "images": [
-   "img/10917_0.jpg",
-   "img/10917_1.jpg",
-   "img/10917_2.jpg",
-   "img/10917_3.jpg",
-   "img/10917_4.jpg",
-   "img/10917_5.jpg"
-  ],
-  "url": "https://t.me/prodazhnystore/10917",
-  "sizeLabel": "XL",
   "sizes": [
    "XL"
   ],
-  "byn": 350,
-  "rub": 10000,
+  "sizeLabel": "XL",
+  "price": {
+   "BYN": 350,
+   "RUB": 10000
+  },
   "condition": "минимальные следы носки",
   "measurements": [
    [
@@ -579,30 +595,31 @@ window.PRODUCTS = [
     "Длина рукава от шва",
     "68 см"
    ]
-  ]
+  ],
+  "images": [
+   "p17_0.jpg",
+   "p17_1.jpg",
+   "p17_2.jpg",
+   "p17_3.jpg",
+   "p17_4.jpg",
+   "p17_5.jpg"
+  ],
+  "sold": false,
+  "ageHours": 3.2
  },
  {
-  "id": 10923,
+  "id": 18,
   "title": "Stone Island Marina Sweatshirt",
   "brand": "Stone Island",
   "category": "sweat",
-  "sold": false,
-  "date": "2026-12-01T16:42:30+00:00",
-  "images": [
-   "img/10923_0.jpg",
-   "img/10923_1.jpg",
-   "img/10923_2.jpg",
-   "img/10923_3.jpg",
-   "img/10923_4.jpg",
-   "img/10923_5.jpg"
-  ],
-  "url": "https://t.me/prodazhnystore/10923",
-  "sizeLabel": "L",
   "sizes": [
    "L"
   ],
-  "byn": 450,
-  "rub": 13000,
+  "sizeLabel": "L",
+  "price": {
+   "BYN": 450,
+   "RUB": 13000
+  },
   "condition": "минимальные следы носки",
   "measurements": [
    [
@@ -617,30 +634,31 @@ window.PRODUCTS = [
     "Длина рукава от шеи",
     "83 см"
    ]
-  ]
+  ],
+  "images": [
+   "p18_0.jpg",
+   "p18_1.jpg",
+   "p18_2.jpg",
+   "p18_3.jpg",
+   "p18_4.jpg",
+   "p18_5.jpg"
+  ],
+  "sold": false,
+  "ageHours": 2.9
  },
  {
-  "id": 10935,
+  "id": 19,
   "title": "Stone Island Knit",
   "brand": "Stone Island",
   "category": "knit",
-  "sold": false,
-  "date": "2026-12-01T18:10:33+00:00",
-  "images": [
-   "img/10935_0.jpg",
-   "img/10935_1.jpg",
-   "img/10935_2.jpg",
-   "img/10935_3.jpg",
-   "img/10935_4.jpg",
-   "img/10935_5.jpg"
-  ],
-  "url": "https://t.me/prodazhnystore/10935",
-  "sizeLabel": "L",
   "sizes": [
    "L"
   ],
-  "byn": 450,
-  "rub": 13000,
+  "sizeLabel": "L",
+  "price": {
+   "BYN": 450,
+   "RUB": 13000
+  },
   "condition": "минимальные следы носки",
   "measurements": [
    [
@@ -655,30 +673,31 @@ window.PRODUCTS = [
     "Длина рукава от шва",
     "69 см"
    ]
-  ]
+  ],
+  "images": [
+   "p19_0.jpg",
+   "p19_1.jpg",
+   "p19_2.jpg",
+   "p19_3.jpg",
+   "p19_4.jpg",
+   "p19_5.jpg"
+  ],
+  "sold": false,
+  "ageHours": 1.5
  },
  {
-  "id": 10941,
+  "id": 20,
   "title": "Stone Island Knit",
   "brand": "Stone Island",
   "category": "knit",
-  "sold": false,
-  "date": "2026-12-01T18:20:42+00:00",
-  "images": [
-   "img/10941_0.jpg",
-   "img/10941_1.jpg",
-   "img/10941_2.jpg",
-   "img/10941_3.jpg",
-   "img/10941_4.jpg",
-   "img/10941_5.jpg"
-  ],
-  "url": "https://t.me/prodazhnystore/10941",
-  "sizeLabel": "M",
   "sizes": [
    "M"
   ],
-  "byn": 450,
-  "rub": 13000,
+  "sizeLabel": "M",
+  "price": {
+   "BYN": 450,
+   "RUB": 13000
+  },
   "condition": "минимальные следы носки",
   "measurements": [
    [
@@ -693,30 +712,31 @@ window.PRODUCTS = [
     "Длина рукава от шеи",
     "74 см"
    ]
-  ]
+  ],
+  "images": [
+   "p20_0.jpg",
+   "p20_1.jpg",
+   "p20_2.jpg",
+   "p20_3.jpg",
+   "p20_4.jpg",
+   "p20_5.jpg"
+  ],
+  "sold": false,
+  "ageHours": 1.3
  },
  {
-  "id": 10947,
+  "id": 21,
   "title": "Stone Island Knit",
   "brand": "Stone Island",
   "category": "knit",
-  "sold": false,
-  "date": "2026-12-01T18:30:31+00:00",
-  "images": [
-   "img/10947_0.jpg",
-   "img/10947_1.jpg",
-   "img/10947_2.jpg",
-   "img/10947_3.jpg",
-   "img/10947_4.jpg",
-   "img/10947_5.jpg"
-  ],
-  "url": "https://t.me/prodazhnystore/10947",
-  "sizeLabel": "L",
   "sizes": [
    "L"
   ],
-  "byn": 350,
-  "rub": 10000,
+  "sizeLabel": "L",
+  "price": {
+   "BYN": 350,
+   "RUB": 10000
+  },
   "condition": "минимальные следы носки",
   "measurements": [
    [
@@ -731,30 +751,31 @@ window.PRODUCTS = [
     "Длина рукава от шва",
     "71 см"
    ]
-  ]
+  ],
+  "images": [
+   "p21_0.jpg",
+   "p21_1.jpg",
+   "p21_2.jpg",
+   "p21_3.jpg",
+   "p21_4.jpg",
+   "p21_5.jpg"
+  ],
+  "sold": false,
+  "ageHours": 1.1
  },
  {
-  "id": 10953,
+  "id": 22,
   "title": "Stone Island T-Shirt",
   "brand": "Stone Island",
   "category": "tee",
-  "sold": false,
-  "date": "2026-12-01T18:42:27+00:00",
-  "images": [
-   "img/10953_0.jpg",
-   "img/10953_1.jpg",
-   "img/10953_2.jpg",
-   "img/10953_3.jpg",
-   "img/10953_4.jpg",
-   "img/10953_5.jpg"
-  ],
-  "url": "https://t.me/prodazhnystore/10953",
-  "sizeLabel": "XL",
   "sizes": [
    "XL"
   ],
-  "byn": 140,
-  "rub": 4000,
+  "sizeLabel": "XL",
+  "price": {
+   "BYN": 140,
+   "RUB": 4000
+  },
   "condition": "минимальные следы носки",
   "measurements": [
    [
@@ -769,55 +790,67 @@ window.PRODUCTS = [
     "Длина рукава от шва",
     "22 см"
    ]
-  ]
+  ],
+  "images": [
+   "p22_0.jpg",
+   "p22_1.jpg",
+   "p22_2.jpg",
+   "p22_3.jpg",
+   "p22_4.jpg",
+   "p22_5.jpg"
+  ],
+  "sold": false,
+  "ageHours": 0.9
  },
  {
-  "id": 10959,
+  "id": 23,
   "title": "C.P. Company Knit",
   "brand": "C.P. Company",
   "category": "knit",
-  "sold": false,
-  "date": "2026-12-01T19:38:26+00:00",
-  "images": [
-   "img/10959_0.jpg",
-   "img/10959_1.jpg",
-   "img/10959_2.jpg",
-   "img/10959_3.jpg",
-   "img/10959_4.jpg"
-  ],
-  "url": "https://t.me/prodazhnystore/10959",
-  "sizeLabel": "L",
   "sizes": [
    "L"
   ],
-  "byn": 630,
-  "rub": 18000,
+  "sizeLabel": "L",
+  "price": {
+   "BYN": 630,
+   "RUB": 18000
+  },
   "condition": "минимальные следы носки",
-  "measurements": []
+  "measurements": [],
+  "images": [
+   "p23_0.jpg",
+   "p23_1.jpg",
+   "p23_2.jpg",
+   "p23_3.jpg",
+   "p23_4.jpg"
+  ],
+  "sold": false,
+  "ageHours": 0.0
  },
  {
-  "id": 10964,
+  "id": 24,
   "title": "Stone Island Knit",
   "brand": "Stone Island",
   "category": "knit",
-  "sold": false,
-  "date": "2026-12-01T19:39:12+00:00",
-  "images": [
-   "img/10964_0.jpg",
-   "img/10964_1.jpg",
-   "img/10964_2.jpg",
-   "img/10964_3.jpg",
-   "img/10964_4.jpg"
-  ],
-  "url": "https://t.me/prodazhnystore/10964",
-  "sizeLabel": "M/L",
   "sizes": [
    "M",
    "L"
   ],
-  "byn": 630,
-  "rub": 18000,
+  "sizeLabel": "M/L",
+  "price": {
+   "BYN": 630,
+   "RUB": 18000
+  },
   "condition": "минимальные следы носки",
-  "measurements": []
+  "measurements": [],
+  "images": [
+   "p24_0.jpg",
+   "p24_1.jpg",
+   "p24_2.jpg",
+   "p24_3.jpg",
+   "p24_4.jpg"
+  ],
+  "sold": false,
+  "ageHours": 0.0
  }
 ];

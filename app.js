@@ -2,17 +2,12 @@
   'use strict';
 
   /* ================= Config ================= */
-  const MANAGER = 'prodazhnyq';          // куда уходит заказ
-  const STOCK_CHANNEL = 'prodazhnystoree'; // канал «Наличие»
-  const CATEGORIES = [
-    { id: 'all', name: 'Все' },
-    { id: 'knit', name: 'Трикотаж' },
-    { id: 'sweat', name: 'Свитшоты' },
-    { id: 'hoodie', name: 'Худи' },
-    { id: 'outer', name: 'Верхняя одежда' },
-    { id: 'longsleeve', name: 'Лонгсливы' },
-    { id: 'tee', name: 'Футболки и поло' },
-  ];
+  const CFG = window.STORE_CONFIG || {};
+  const MANAGER = (CFG.manager || '').replace(/^@/, '');
+  const CATEGORIES = CFG.categories || [{ id: 'all', name: 'Все' }];
+  const CURRENCIES = CFG.currencies || [{ code: 'BYN', label: 'BYN', suffix: ' BYN' }];
+  const NEW_HOURS = CFG.newHours || 24;
+  const img = (name, size = 'thumb') => `img/${size}/${name}`;
   const SIZE_ORDER = ['XS', 'S', 'M', 'L', 'XL', 'XXL', 'XXXL'];
 
   /* ================= Telegram ================= */
@@ -53,8 +48,8 @@
   /* ================= State ================= */
   const ALL = window.PRODUCTS.slice();
   const byId = new Map(ALL.map((p) => [String(p.id), p]));
-  const newest = Math.max(...ALL.map((p) => +new Date(p.date)));
-  const isNew = (p) => newest - +new Date(p.date) < 24 * 3600 * 1000;
+  const isNew = (p) => (p.ageHours ?? 1e9) < NEW_HOURS;
+  const curCodes = CURRENCIES.map((c) => c.code);
 
   const state = {
     cat: 'all',
@@ -65,7 +60,7 @@
     priceMin: null,
     priceMax: null,
     showSold: false,
-    currency: store.get('cur', 'BYN'),
+    currency: curCodes.includes(store.get('cur')) ? store.get('cur') : curCodes[0],
     cart: store.get('cart', []).filter((id) => byId.has(String(id)) && !byId.get(String(id)).sold),
     fav: store.get('fav', []).filter((id) => byId.has(String(id))),
   };
@@ -78,7 +73,7 @@
         try {
           if (res.cart) state.cart = JSON.parse(res.cart).filter((id) => byId.has(String(id)) && !byId.get(String(id)).sold);
           if (res.fav) state.fav = JSON.parse(res.fav).filter((id) => byId.has(String(id)));
-          if (res.cur) state.currency = JSON.parse(res.cur);
+          if (res.cur && curCodes.includes(JSON.parse(res.cur))) state.currency = JSON.parse(res.cur);
           renderAll();
         } catch (e) {}
       });
@@ -88,9 +83,11 @@
   /* ================= Helpers ================= */
   const $ = (s, r = document) => r.querySelector(s);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const priceOf = (p, cur = state.currency) => (cur === 'BYN' ? p.byn : p.rub);
-  const fmt = (n, cur = state.currency) => (n == null ? '—' : n.toLocaleString('ru-RU') + (cur === 'BYN' ? ' BYN' : ' ₽'));
-  const altCur = () => (state.currency === 'BYN' ? 'RUB' : 'BYN');
+  const curInfo = (code) => CURRENCIES.find((c) => c.code === code) || CURRENCIES[0];
+  const priceOf = (p, cur = state.currency) => (p.price ? p.price[cur] : null) ?? null;
+  const fmt = (n, cur = state.currency) => (n == null ? '—' : n.toLocaleString('ru-RU') + curInfo(cur).suffix);
+  const altCur = () => (CURRENCIES.length > 1 ? curCodes[(curCodes.indexOf(state.currency) + 1) % curCodes.length] : null);
+  const altPrice = (n, cur) => (cur && n != null ? fmt(n, cur) : '');
   const catName = (id) => (CATEGORIES.find((c) => c.id === id) || {}).name || '';
   const inCart = (id) => state.cart.includes(id);
   const isFav = (id) => state.fav.includes(id);
@@ -131,7 +128,7 @@
     const l = list.slice();
     const sold = (p) => (p.sold ? 1 : 0);
     const by = {
-      new: (a, b) => +new Date(b.date) - +new Date(a.date),
+      new: (a, b) => (a.ageHours ?? 0) - (b.ageHours ?? 0),
       cheap: (a, b) => (priceOf(a) ?? 1e9) - (priceOf(b) ?? 1e9),
       expensive: (a, b) => (priceOf(b) ?? -1) - (priceOf(a) ?? -1),
       brand: (a, b) => a.brand.localeCompare(b.brand) || a.title.localeCompare(b.title),
@@ -148,7 +145,7 @@
     return `
       <a class="card ${p.sold ? 'sold' : ''}" href="#/p/${p.id}">
         <div class="ph">
-          <img src="${p.images[0]}" alt="${esc(p.title)}" loading="lazy" />
+          <img src="${img(p.images[0])}" alt="${esc(p.title)}" loading="lazy" decoding="async" />
           ${tag}
           <button class="fav ${isFav(p.id) ? 'on' : ''}" data-fav="${p.id}" aria-label="В избранное">${icons.heart}</button>
         </div>
@@ -197,7 +194,8 @@
     const c = state.cart.length, f = state.fav.length;
     $('#cartCount').hidden = !c; $('#cartCount').textContent = c;
     $('#favCount').hidden = !f; $('#favCount').textContent = f;
-    $('#currencyBtn').textContent = state.currency === 'BYN' ? 'BYN' : '₽ RUB';
+    $('#currencyBtn').textContent = curInfo(state.currency).label;
+    $('#currencyBtn').hidden = CURRENCIES.length < 2;
   }
 
   function renderCatalog() { renderChips(); renderGrid(); renderBadges(); }
@@ -220,16 +218,16 @@
         </div>
       </div>
       <div class="gallery">
-        <div class="slides" id="slides">${p.images.map((src, i) => `<img src="${src}" alt="${esc(p.title)} — фото ${i + 1}" ${i ? 'loading="lazy"' : ''}/>`).join('')}</div>
+        <div class="slides" id="slides">${p.images.map((src, i) => `<img src="${img(src, 'full')}" alt="${esc(p.title)} — фото ${i + 1}" decoding="async" ${i ? '' : 'fetchpriority="high"'}/>`).join('')}</div>
         <div class="dots" id="dots">${p.images.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>
       </div>
-      <div class="thumbs" id="thumbs">${p.images.map((src, i) => `<img src="${src}" data-i="${i}" class="${i ? '' : 'on'}" alt="" loading="lazy"/>`).join('')}</div>
+      <div class="thumbs" id="thumbs">${p.images.map((src, i) => `<img src="${img(src)}" data-i="${i}" class="${i ? '' : 'on'}" alt="" decoding="async"/>`).join('')}</div>
       <div class="p-body">
         <div class="p-brand">${esc(p.brand)} · ${esc(catName(p.category))}</div>
         <h1 class="p-title">${esc(p.title)}</h1>
         ${p.sold
           ? '<div class="sold-banner">Этот товар уже продан</div>'
-          : `<div class="p-price"><b>${fmt(priceOf(p))}</b><span>${fmt(priceOf(p, altCur()), altCur())}</span></div>`}
+          : `<div class="p-price"><b>${fmt(priceOf(p))}</b><span>${altPrice(priceOf(p, altCur()), altCur())}</span></div>`}
         <div class="facts">
           <div class="fact"><small>Размер</small><strong>${esc(p.sizeLabel || '—')}</strong></div>
           <div class="fact"><small>Состояние</small><strong>${esc(cap(p.condition))}</strong></div>
@@ -237,10 +235,10 @@
         ${p.measurements.length ? `
           <div class="section-title">Замеры</div>
           <div class="meas">${p.measurements.map(([k, val]) => `<div><span>${esc(k)}</span><b>${esc(val)}</b></div>`).join('')}</div>
-          <p class="note">Замеры сняты вручную, погрешность 1–2 см.</p>` : ''}
+          ${CFG.note ? `<p class="note">${esc(CFG.note)}</p>` : ''}` : ''}
         <div class="p-links">
           <button class="btn ghost" data-ask="${p.id}">Спросить продавца</button>
-          <button class="btn ghost" data-open="${p.url}">Пост в канале</button>
+          ${p.url ? `<button class="btn ghost" data-open="${esc(p.url)}">Пост в канале</button>` : ''}
         </div>
         ${similar.length ? `<div class="section-title">Похожие</div><div class="similar">${similar.map(cardHTML).join('')}</div>` : ''}
       </div>
@@ -279,7 +277,7 @@
       ${items.length ? `
         <div class="cart-list">${items.map((p) => `
           <div class="ci">
-            <a href="#/p/${p.id}"><img src="${p.images[0]}" alt=""/></a>
+            <a href="#/p/${p.id}"><img src="${img(p.images[0])}" alt=""/></a>
             <div class="info">
               <div class="b">${esc(p.brand)}</div>
               <a class="t" href="#/p/${p.id}" style="color:inherit">${esc(p.title)}</a>
@@ -293,9 +291,11 @@
           <div><span>Товаров</span><span>${items.length}</span></div>
           <div><span>Доставка</span><span>по договорённости</span></div>
           <div class="tot"><span>Итого</span><span>${fmt(total(state.currency))}</span></div>
-          <div style="color:var(--hint);font-size:13px"><span></span><span>≈ ${fmt(total(altCur()), altCur())}</span></div>
+          ${altCur() ? `<div style="color:var(--hint);font-size:13px"><span></span><span>≈ ${fmt(total(altCur()), altCur())}</span></div>` : ''}
         </div>
-        <p class="howto">После нажатия «Оформить заказ» откроется чат с менеджером <b>@${MANAGER}</b> с готовым сообщением — останется его отправить. Наличие можно проверить в <a href="https://t.me/${STOCK_CHANNEL}" data-tg>@${STOCK_CHANNEL}</a>.</p>
+        <p class="howto">${MANAGER
+          ? `После нажатия «Оформить заказ» откроется чат с менеджером <b>@${esc(MANAGER)}</b> с готовым сообщением — останется его отправить.`
+          : 'После нажатия «Оформить заказ» менеджер получит готовое сообщение: список вещей, размеры и сумму.'}</p>
         <div class="bar ${inTg ? 'tg-hide' : ''}"><button class="btn primary" data-checkout>Оформить заказ · ${fmt(total(state.currency))}</button></div>
       ` : `
         <div class="empty"><div class="empty-emoji">🛍</div><p>Корзина пуста</p><a class="btn ghost" href="#/">В каталог</a></div>`}
@@ -351,7 +351,7 @@
   }
 
   function orderText(items) {
-    const lines = items.map((p, i) => `${i + 1}. ${p.title}, размер ${p.sizeLabel} — ${fmt(priceOf(p))}\n${p.url}`);
+    const lines = items.map((p, i) => `${i + 1}. ${p.title}, размер ${p.sizeLabel || '—'} — ${fmt(priceOf(p))}${p.url ? '\n' + p.url : ''}`);
     const total = items.reduce((s, p) => s + (priceOf(p) || 0), 0);
     return `Здравствуйте! Хочу оформить заказ:\n\n${lines.join('\n')}\n\nИтого: ${fmt(total)}`;
   }
@@ -361,19 +361,28 @@
     if (!items.length) return;
     haptic('medium');
     const text = orderText(items);
-    // Когда появится бот: tg.sendData(...) или POST на бэкенд с initData.
-    openLink(`https://t.me/${MANAGER}?text=${encodeURIComponent(text)}`);
+    // В рабочей версии: POST на бэкенд с initData, бот пересылает заказ менеджеру.
+    sendToManager(text, 'Заказ');
+  }
+
+  function sendToManager(text, title) {
+    if (MANAGER) return openLink(`https://t.me/${MANAGER}?text=${encodeURIComponent(text)}`);
+    // Демо-режим: менеджер не указан — показываем, что получит продавец
+    const msg = `Демо: в рабочей версии это сообщение уйдёт менеджеру в Telegram.\n\n${text}`;
+    try { navigator.clipboard && navigator.clipboard.writeText(text); } catch (e) {}
+    if (inTg && tg.showAlert) { try { return tg.showAlert(msg.slice(0, 4000)); } catch (e) {} }
+    alert(msg);
   }
 
   function ask(id) {
     const p = byId.get(String(id));
-    const text = `Здравствуйте! Вопрос по товару: ${p.title}, размер ${p.sizeLabel || '—'}\n${p.url}`;
-    openLink(`https://t.me/${MANAGER}?text=${encodeURIComponent(text)}`);
+    const text = `Здравствуйте! Вопрос по товару: ${p.title}, размер ${p.sizeLabel || '—'}${p.url ? '\n' + p.url : ''}`;
+    sendToManager(text, 'Вопрос продавцу');
   }
 
   function share(id) {
     const p = byId.get(String(id));
-    const url = p.url;
+    const url = CFG.appLink ? `${CFG.appLink}?startapp=${p.id}` : location.href.split('#')[0] + `#/p/${p.id}`;
     const text = `${p.title} — ${p.sold ? 'продано' : fmt(priceOf(p))}`;
     openLink(`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`);
   }
@@ -467,7 +476,7 @@
     const prices = ALL.filter((p) => !p.sold).map((p) => priceOf(p));
     $('#priceMin').placeholder = `от ${Math.min(...prices).toLocaleString('ru-RU')}`;
     $('#priceMax').placeholder = `до ${Math.max(...prices).toLocaleString('ru-RU')}`;
-    $('#priceCur').textContent = state.currency === 'BYN' ? 'BYN' : '₽';
+    $('#priceCur').textContent = curInfo(state.currency).suffix.trim();
     $('#soldToggle').checked = draft.showSold;
   }
   function applySheet() {
@@ -510,7 +519,7 @@
   $('#cartNavBtn').onclick = () => go('#/cart');
   $('#favNavBtn').onclick = () => go('#/fav');
   $('#currencyBtn').onclick = () => {
-    state.currency = state.currency === 'BYN' ? 'RUB' : 'BYN';
+    state.currency = altCur() || state.currency;
     store.set('cur', state.currency);
     state.priceMin = state.priceMax = null;
     haptic('select'); renderCatalog(); syncButtons();
@@ -532,6 +541,27 @@
     const sp = inTg && tg.initDataUnsafe && tg.initDataUnsafe.start_param;
     if (sp && byId.has(sp)) { history.replaceState(null, '', '#/'); location.hash = `#/p/${sp}`; }
   } catch (e) {}
+
+  // Фото: при сбое сети пробуем загрузить ещё раз (до 2 повторов)
+  document.addEventListener('error', (e) => {
+    const el = e.target;
+    if (!(el instanceof HTMLImageElement)) return;
+    const n = +(el.dataset.retry || 0);
+    if (n >= 2) return;
+    el.dataset.retry = n + 1;
+    const src = el.getAttribute('src').split('?')[0];
+    setTimeout(() => { el.src = `${src}?r=${n + 1}`; }, 800 * (n + 1));
+  }, true);
+
+  // Брендинг из config.js
+  (() => {
+    const [a, b] = CFG.logo || ['DEMO', 'STORE'];
+    $('#logo').innerHTML = b ? `${esc(a)}<span>/</span>${esc(b)}` : esc(a);
+    if (CFG.title) document.title = CFG.title;
+    const links = (CFG.links || []).filter((l) => l && l.url);
+    $('#footer').innerHTML = links.map((l) => `${esc(l.label)} <a href="${esc(l.url)}" data-tg>${esc(l.url.replace(/^https:\/\/t\.me\//, '@'))}</a>`).join(' · ');
+    $('#footer').hidden = !links.length;
+  })();
 
   renderAll();
 })();

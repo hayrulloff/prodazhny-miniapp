@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
-  <title>PRODAZHNY / STORE</title>
+  <title>Demo Store</title>
   <meta name="theme-color" content="#0f0f10" />
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
   <div id="app">
@@ -17,7 +17,7 @@
     <section id="view-catalog" class="view active">
       <header class="top">
         <div class="brandbar">
-          <div class="logo">PRODAZHNY<span>/</span>STORE</div>
+          <div class="logo" id="logo"></div>
           <div class="top-actions">
             <button class="pill" id="currencyBtn" aria-label="Валюта">BYN</button>
             <button class="icon-btn" id="favNavBtn" aria-label="Избранное">
@@ -32,7 +32,7 @@
         </div>
         <div class="search">
           <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-          <input id="searchInput" type="search" placeholder="Поиск: Stone Island, худи, knit…" autocomplete="off" />
+          <input id="searchInput" type="search" placeholder="Поиск по бренду или названию" autocomplete="off" />
         </div>
         <nav class="chips" id="categoryChips"></nav>
         <div class="toolbar">
@@ -60,8 +60,7 @@
         <p>Ничего не нашлось</p>
         <button class="btn ghost" id="emptyReset">Сбросить фильтры</button>
       </div>
-      <footer class="foot">
-        Канал <a href="https://t.me/prodazhnystore" data-tg>@prodazhnystore</a> · Отзывы <a href="https://t.me/otzvprodazhny" data-tg>@otzvprodazhny</a>
+      <footer class="foot" id="footer">
       </footer>
     </section>
 
@@ -100,7 +99,8 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="data.js"></script>
-  <script src="app.js"></script>
+  <script src="config.js?v=3"></script>
+  <script src="data.js?v=3"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>
